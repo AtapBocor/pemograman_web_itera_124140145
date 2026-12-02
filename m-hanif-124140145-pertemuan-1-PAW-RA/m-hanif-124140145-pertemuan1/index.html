@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini POS - Kasir Kantin</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <p class="eyebrow">APLIKASI KASIR SEDERHANA</p>
+      <h1>Mini POS</h1>
+      <p>Kelola belanja kantin dengan mudah dan cepat.</p>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">INPUT BARANG</p>
+          <h2>Tambah Barang</h2>
+        </div>
+      </div>
+
+      <form id="form-barang" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="nama-barang">Nama Barang</label>
+            <input type="text" id="nama-barang" placeholder="Contoh: Air Mineral">
+            <small class="error" id="error-nama"></small>
+          </div>
+          <div class="form-group">
+            <label for="harga-barang">Harga Satuan (Rp)</label>
+            <input type="number" id="harga-barang" placeholder="Contoh: 5000" min="500">
+            <small class="error" id="error-harga"></small>
+          </div>
+          <div class="form-group">
+            <label for="qty-barang">Jumlah / Qty</label>
+            <input type="number" id="qty-barang" placeholder="Contoh: 2" min="1" step="1">
+            <small class="error" id="error-qty"></small>
+          </div>
+        </div>
+        <button type="submit" class="button button-primary">+ Tambahkan ke Keranjang</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">DAFTAR BELANJA</p>
+          <h2>Keranjang Belanja</h2>
+        </div>
+        <span class="item-count" id="jumlah-item">0 barang</span>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama Barang</th>
+              <th>Harga Satuan</th>
+              <th>Qty</th>
+              <th>Subtotal</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="daftar-keranjang">
+            <tr><td colspan="6" class="empty-state">Keranjang masih kosong.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="summary-grid">
+      <div class="panel summary-panel">
+        <p class="eyebrow">RINGKASAN TRANSAKSI</p>
+        <div class="summary-row"><span>Total Belanja</span><strong id="total-belanja">Rp0</strong></div>
+        <div class="summary-row"><span>Diskon (10%)</span><strong id="total-diskon">Rp0</strong></div>
+        <div class="summary-row grand-total"><span>Total Akhir</span><strong id="total-akhir">Rp0</strong></div>
+        <p class="hint">Diskon otomatis 10% jika total belanja mencapai Rp50.000.</p>
+      </div>
+
+      <div class="panel payment-panel">
+        <p class="eyebrow">PEMBAYARAN</p>
+        <h2>Uang Bayar</h2>
+        <div class="form-group">
+          <label for="uang-bayar">Masukkan nominal pembayaran (Rp)</label>
+          <input type="number" id="uang-bayar" min="0" placeholder="Contoh: 100000">
+        </div>
+        <div class="change-box">
+          <span id="label-kembalian">Kembalian</span>
+          <strong id="nilai-kembalian">Rp0</strong>
+        </div>
+        <p id="status-pembayaran" class="payment-status">Masukkan uang pembayaran.</p>
+      </div>
+    </section>
+
+    <div class="bottom-actions">
+      <button type="button" id="btn-transaksi-baru" class="button button-danger">Transaksi Baru / Reset</button>
+    </div>
+  </main>
+
+  <footer>
+    <p>Mini POS • Praktikum JavaScript</p>
+  </footer>
+</body>
+</html>
