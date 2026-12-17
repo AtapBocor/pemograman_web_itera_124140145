@@ -1,0 +1,5 @@
+[console_scripts]
+initialize_praktikum_api_db = praktikum_api.scripts.initialize_db:main
+
+[paste.app_factory]
+main = praktikum_api:main

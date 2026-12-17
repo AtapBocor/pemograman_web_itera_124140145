@@ -1,0 +1,3 @@
+[run]
+source = products_api
+omit = products_api/test*
